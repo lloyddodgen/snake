@@ -1,0 +1,10 @@
+node_modules/
+.vercel/
+.DS_Store
+Thumbs.db
+
+# Local Claude Code settings, not shared
+.claude/settings.local.json
+
+# Browser-automation captures from development
+.playwright-mcp/

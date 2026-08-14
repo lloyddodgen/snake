@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snake</title>
+    <script>
+      // Not a module, so this still runs when the modules can't load. Browsers
+      // block ES modules over file://, which leaves a dead canvas and no error
+      // the player can see. Say so instead.
+      if (location.protocol === 'file:') {
+        document.documentElement.classList.add('needs-server');
+      }
+    </script>
+    <style>
+      :root {
+        --bg: #0a0d12;
+        --panel: #12171f;
+        --ink: #e8edf4;
+        --muted: #8595a8;
+        --accent: #4ade80;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      header {
+        display: flex;
+        align-items: baseline;
+        gap: 28px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .readout {
+        display: flex;
+        gap: 22px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .readout b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .stage {
+        position: relative;
+        line-height: 0;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+
+      canvas {
+        display: block;
+      }
+
+      .overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 24px;
+        text-align: center;
+        line-height: 1.5;
+        background: rgba(10, 13, 18, 0.82);
+        backdrop-filter: blur(2px);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 140ms ease;
+      }
+
+      .overlay.is-visible {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .overlay h2 {
+        margin: 0;
+        font-size: 24px;
+        letter-spacing: 0.06em;
+      }
+
+      .overlay p {
+        margin: 0;
+        max-width: 30ch;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      footer {
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+      }
+
+      .notice {
+        display: none;
+        max-width: 46ch;
+        padding: 24px 28px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        background: var(--panel);
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--muted);
+      }
+
+      .notice h2 {
+        margin: 0 0 10px;
+        font-size: 15px;
+        color: var(--ink);
+      }
+
+      .notice code {
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.07);
+        color: var(--accent);
+      }
+
+      .notice p {
+        margin: 0 0 10px;
+      }
+
+      .notice p:last-child {
+        margin-bottom: 0;
+      }
+
+      .needs-server .stage,
+      .needs-server footer {
+        display: none;
+      }
+
+      .needs-server .notice {
+        display: block;
+      }
+
+      kbd {
+        padding: 2px 6px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 4px;
+        background: var(--panel);
+        color: var(--ink);
+        font: inherit;
+        font-size: 11px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Snake</h1>
+      <div class="readout">
+        <span>Score <b id="score">0</b></span>
+        <span>Best <b id="high-score">0</b></span>
+      </div>
+    </header>
+
+    <div class="stage">
+      <canvas id="board"></canvas>
+      <div class="overlay" id="overlay">
+        <h2 id="overlay-title">Game over</h2>
+        <p id="overlay-body">Press Space to play again.</p>
+      </div>
+    </div>
+
+    <div class="notice">
+      <h2>Almost &mdash; this needs to be served, not opened</h2>
+      <p>
+        Browsers refuse to load ES modules straight off the disk, so opening this
+        file directly leaves the board blank. It is a browser rule, not a bug in
+        the game.
+      </p>
+      <p>
+        Double-click <code>play.cmd</code> in this folder, or run
+        <code>npm start</code>, then go to <code>http://localhost:4173</code>.
+      </p>
+    </div>
+
+    <footer>
+      <kbd>&larr;</kbd> <kbd>&darr;</kbd> <kbd>&uarr;</kbd> <kbd>&rarr;</kbd> or
+      <kbd>WASD</kbd> to steer &nbsp;&middot;&nbsp; <kbd>Space</kbd> to pause and restart
+    </footer>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
